@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "CareerTrack API",
+    "description": "Postman collection for CareerTrack Smart Job Application & Interview Management Platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"password\": \"Password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login (Demo)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"demo@careertrack.dev\",\n  \"password\": \"Demo@1234\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Dashboard - Stats",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/dashboard/stats"
+      }
+    },
+    {
+      "name": "Applications - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/applications?page=0&size=10&sortBy=appliedDate&sortDir=desc"
+      }
+    },
+    {
+      "name": "Applications - Create",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/applications",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"companyName\": \"Stripe\",\n  \"jobTitle\": \"Software Engineer - New Grad\",\n  \"jobLocation\": \"Bengaluru, India\",\n  \"jobType\": \"HYBRID\",\n  \"employmentType\": \"FULL_TIME\",\n  \"salaryRange\": \"24 - 28 LPA\",\n  \"status\": \"APPLIED\",\n  \"appliedDate\": \"2026-12-08\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Interviews - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/interviews"
+      }
+    },
+    {
+      "name": "Companies - List",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/companies"
+      }
+    },
+    {
+      "name": "Profile - Get",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/profile"
+      }
+    },
+    {
+      "name": "JD Analyzer - Analyze",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{baseUrl}}/analyzer/analyze",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jobDescription\": \"Looking for Java, Spring Boot, PostgreSQL, React, Docker, Kubernetes.\"\n}"
+        }
+      }
+    }
+  ]
+}
